@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SteamPulse SVM — Analisis Sentimen Ulasan Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">SP</div>
+        <div>
+          <h1>SteamPulse SVM</h1>
+          <p>TA-11 • Machine Learning</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="overview">📊 Ringkasan & Dataset</button>
+        <button class="nav-btn" data-tab="predict">✨ Uji Prediksi SVM</button>
+        <button class="nav-btn" data-tab="evaluation">🎯 Evaluasi & Kernel</button>
+        <button class="nav-btn" data-tab="keywords">💬 Kata Kunci & NLP</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Sigit Miraj Permana</strong>
+        NIM: 301240037 • Kelas 5B<br>
+        Teknik Informatika, UNIBBA<br>
+        Seed: {{ metrics.seed }}
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <span class="badge">Aesthetic Light Edition • Ready for Vercel</span>
+        <h2>Analisis Sentimen Ulasan Game Steam dengan SVM</h2>
+        <p>
+          Implementasi Support Vector Machine (TF-IDF + Linear &amp; RBF Kernel) untuk mengklasifikasikan opini pemain Steam
+          ke dalam sentimen <strong>Positif</strong> atau <strong>Negatif</strong> berdasarkan skema dataset Kaggle
+          <a href="{{ metrics.kaggle_url }}" target="_blank" rel="noopener" style="color:#2563EB;font-weight:700;">andrewmvd/steam-reviews</a>.
+        </p>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card blue">
+          <div class="label">Total Sampel</div>
+          <div class="value">{{ metrics.total_samples }}</div>
+        </div>
+        <div class="stat-card emerald">
+          <div class="label">Akurasi Linear SVM</div>
+          <div class="value">{{ metrics.linear.accuracy }}%</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="label">Akurasi RBF SVM</div>
+          <div class="value">{{ metrics.rbf.accuracy }}%</div>
+        </div>
+        <div class="stat-card rose">
+          <div class="label">Data Latih / Uji</div>
+          <div class="value">{{ metrics.train_samples }} / {{ metrics.test_samples }}</div>
+        </div>
+      </section>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="overview" class="tab-panel active">
+        <div class="card">
+          <h3>Distribusi Kelas Sentimen</h3>
+          <div class="chart-grid">
+            <div class="chart-box">
+              <img src="/static/images/sentiment_dist.png" alt="Distribusi Sentimen">
+              <p>Dataset seimbang (50% Positif, 50% Negatif) sehingga SVM tidak mengalami bias kelas mayoritas.</p>
+            </div>
+            <div class="chart-box">
+              <img src="/static/images/kernel_comparison.png" alt="Perbandingan Kernel">
+              <p>Perbandingan performa metrik Accuracy, Precision, Recall, dan F1-Score antara Kernel Linear dan RBF.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Contoh Pipeline Text Preprocessing (Before vs After)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Sentimen</th>
+                <th>Teks Asli (Before)</th>
+                <th>Setelah Cleaning &amp; Stopword Removal (After)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in metrics.sample_preprocessing %}
+              <tr>
+                <td><span class="pill {{ 'positif' if row.label == 'Positif' else 'negatif' }}">{{ row.label }}</span></td>
+                <td>{{ row.before }}</td>
+                <td><code>{{ row.after }}</code></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PREDICT -->
+      <section id="predict" class="tab-panel">
+        <div class="card">
+          <h3>Simulasi Prediksi Ulasan Game Baru</h3>
+          <p style="color:#475569;font-size:14px;margin-bottom:12px;">
+            Masukkan ulasan game dalam Bahasa Inggris untuk diproses secara langsung oleh pipeline <strong>TfidfVectorizer + SVC(kernel='linear')</strong>.
+          </p>
+          <textarea id="reviewInput" placeholder="Contoh: Amazing gameplay and brilliant soundtrack! Runs silky smooth at 144fps."></textarea>
+          <div class="preset-row">
+            <button class="preset-btn" onclick="setPreset('Incredible story and super smooth combat! Easily worth full price.')">Contoh Positif</button>
+            <button class="preset-btn" onclick="setPreset('Constant crashes, horrible lag, and pay to win microtransactions. Waste of money.')">Contoh Negatif</button>
+            <button class="preset-btn" onclick="setPreset('Relaxing yet challenging gameplay loop. Perfect after a long day.')">Contoh Positif 2</button>
+          </div>
+          <button id="analyzeBtn" class="btn-primary" onclick="analyzeSentiment()">Prediksi Sentimen SVM</button>
+
+          <div id="resultBox" class="result-box">
+            <span id="predBadge" class="pill"></span>
+            <p style="margin-top:12px;font-size:14px;"><strong>Hasil Cleaning:</strong> <code id="cleanTextOut"></code></p>
+            <p style="margin-top:8px;font-size:14px;">
+              Probabilitas Positif: <strong id="probPos" style="color:#10B981;"></strong> &nbsp;|&nbsp;
+              Probabilitas Negatif: <strong id="probNeg" style="color:#F43F5E;"></strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EVALUATION -->
+      <section id="evaluation" class="tab-panel">
+        <div class="card">
+          <h3>Confusion Matrix: Linear vs RBF Kernel</h3>
+          <div class="chart-grid">
+            <div class="chart-box">
+              <img src="/static/images/cm_linear.png" alt="Confusion Matrix Linear">
+              <p>SVM Linear (C=1.0) — Akurasi: {{ metrics.linear.accuracy }}%</p>
+            </div>
+            <div class="chart-box">
+              <img src="/static/images/cm_rbf.png" alt="Confusion Matrix RBF">
+              <p>SVM RBF (C=1.5) — Akurasi: {{ metrics.rbf.accuracy }}%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: KEYWORDS -->
+      <section id="keywords" class="tab-panel">
+        <div class="card">
+          <h3>Kata Kunci Dominan per Sentimen</h3>
+          <div class="chart-grid">
+            <div class="chart-box">
+              <img src="/static/images/keywords_positif.png" alt="Kata Kunci Positif">
+              <p>12 kata yang paling sering muncul pada ulasan Positif.</p>
+            </div>
+            <div class="chart-box">
+              <img src="/static/images/keywords_negatif.png" alt="Kata Kunci Negatif">
+              <p>12 kata yang paling sering muncul pada ulasan Negatif.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

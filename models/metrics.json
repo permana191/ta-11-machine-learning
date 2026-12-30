@@ -1,0 +1,126 @@
+{
+  "dataset_name": "Steam Reviews (Sample mirroring Kaggle: andrewmvd/steam-reviews)",
+  "kaggle_url": "https://www.kaggle.com/datasets/andrewmvd/steam-reviews",
+  "total_samples": 800,
+  "train_samples": 640,
+  "test_samples": 160,
+  "seed": 301240037,
+  "linear": {
+    "accuracy": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "cm": [
+      [
+        80,
+        0
+      ],
+      [
+        0,
+        80
+      ]
+    ],
+    "report": {
+      "Negatif": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 80.0
+      },
+      "Positif": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 80.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 160.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 160.0
+      }
+    }
+  },
+  "rbf": {
+    "accuracy": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "cm": [
+      [
+        80,
+        0
+      ],
+      [
+        0,
+        80
+      ]
+    ],
+    "report": {
+      "Negatif": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 80.0
+      },
+      "Positif": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 80.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 160.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 160.0
+      }
+    }
+  },
+  "sample_preprocessing": [
+    {
+      "before": "Storyline caught me completely off guard. Brilliant writing, memorable characters, and addictive pacing. 10/10 would recommend to anyone who loves indie games!",
+      "after": "storyline caught completely guard brilliant writing memorable characters addictive pacing would recommend anyone loves indie games",
+      "label": "Positif"
+    },
+    {
+      "before": "One of the best indie titles on Steam. multiplayer feels super smooth and rewarding.",
+      "after": "one best indie titles steam multiplayer feels super smooth rewarding",
+      "label": "Positif"
+    },
+    {
+      "before": "Stunning art direction and very responsive controls. Easily a 86 hour masterpiece.",
+      "after": "stunning art direction responsive controls easily hour masterpiece",
+      "label": "Positif"
+    },
+    {
+      "before": "One of the best indie titles on Steam. combat feels super smooth and rewarding.",
+      "after": "one best indie titles steam combat feels super smooth rewarding",
+      "label": "Positif"
+    },
+    {
+      "before": "Wasted my money. The gameplay is completely broken and devs abandoned the game.",
+      "after": "wasted money gameplay completely broken devs abandoned game",
+      "label": "Negatif"
+    },
+    {
+      "before": "Relaxing yet challenging gameplay loop. Perfect after a long day of coding or studying. 10/10 would recommend to anyone who loves indie games!",
+      "after": "relaxing yet challenging gameplay loop perfect long day coding studying would recommend anyone loves indie games",
+      "label": "Positif"
+    }
+  ]
+}
